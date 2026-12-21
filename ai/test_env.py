@@ -176,7 +176,7 @@ def run_all_tests():
     
     
     print("\n" + "="*60)
-    print("✅ TOUS LES TESTS SONT RÉUSSIS!")
+    print("TOUS LES TESTS SONT REUSSIS!")
     
 
 

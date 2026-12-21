@@ -168,9 +168,9 @@ class TicTacToeEnvironment:
             status = self.rules.get_game_status(self.board.grid)
             if status['winner']:
                 winner_name = 'X' if status['winner'] == 1 else 'O'
-                print(f"\n🏆 Winner: {winner_name}")
+                print(f"\nWinner: {winner_name}")
             elif status['is_draw']:
-                print("\n🤝 Draw!")
+                print("\nDraw!")
             print(f"Moves: {len(self.move_history)}")
             print("="*15 + "\n")
             return str(self.board)

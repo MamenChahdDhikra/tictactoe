@@ -1,4 +1,5 @@
-particlesJS("particles-js", {
+if (window.particlesJS) {
+  particlesJS("particles-js", {
   "particles": {
     "number": {
       "value": 50,
@@ -85,4 +86,5 @@ particlesJS("particles-js", {
     }
   },
   "retina_detect": true
-});
+  });
+}

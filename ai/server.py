@@ -1,3 +1,4 @@
+from pathlib import Path
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -5,15 +6,17 @@ from game import TicTacToeEnvironment
 from qlearning_agent import QLearningAgent
 
 app = Flask(__name__)
-CORS(app)   # ⭐ ADD THIS
+CORS(app)
 
 env = TicTacToeEnvironment()
 agent = QLearningAgent(player=-1)
-agent.load("trained_agent.pkl")  # load your trained model
+agent_path = Path(__file__).with_name("trained_agent.pkl")
+if agent_path.exists():
+    agent.load(str(agent_path))
 
 @app.route("/")
 def home():
-    return "✅ Tic-Tac-Toe AI Server is running!"
+    return "Tic-Tac-Toe AI Server is running!"
 
 @app.route("/reset", methods=["POST"])
 def reset():
@@ -30,6 +33,9 @@ def move():
 
         # ---- Human move ----
         state, reward, done, info = env.step_flat(human_action)
+
+        if info.get("error") == "invalid_move":
+            return jsonify({"error": "Invalid move"}), 400
 
         if done:
             return jsonify({
@@ -54,6 +60,13 @@ def move():
             training=False
         )
 
+        if ai_action is None:
+            return jsonify({
+                "done": True,
+                "winner": env.get_winner(),
+                "board": state.flatten().tolist()
+            })
+
         state, reward, done, info = env.step_flat(ai_action)
 
         return jsonify({
@@ -68,4 +81,4 @@ def move():
     
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)

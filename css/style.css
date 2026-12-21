@@ -65,6 +65,14 @@ header {
     margin-bottom: 30px;
 }
 
+.eyebrow {
+    color: var(--neon-blue);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
 .glitch-text {
     font-family: 'Orbitron', sans-serif;
     font-size: 3rem;
@@ -123,8 +131,24 @@ header {
 .controls-container {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 15px;
     margin-bottom: 25px;
+}
+
+.selector-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.selector-label {
+    color: var(--neon-blue);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .difficulty-selector, .symbol-selector {
@@ -190,7 +214,12 @@ header {
     overflow: hidden;
 }
 
-.cell:hover {
+.cell:focus-visible {
+    outline: 3px solid var(--neon-blue);
+    outline-offset: 3px;
+}
+
+.cell:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.1);
     border-color: var(--neon-blue);
     box-shadow: inset 0 0 15px var(--neon-blue);
@@ -207,6 +236,10 @@ header {
 @keyframes winBounce {
     from { transform: scale(1); }
     to { transform: scale(1.1); }
+}
+
+.cell:disabled {
+    cursor: default;
 }
 
 /* X and O Styles */
@@ -257,6 +290,15 @@ header {
 
 @keyframes spin {
     to { transform: rotate(360deg); }
+}
+
+.turn-indicator {
+    color: var(--neon-blue);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    margin: -10px 0 18px;
+    min-height: 20px;
+    text-transform: uppercase;
 }
 
 /* Action Buttons */
@@ -355,6 +397,12 @@ header {
 #modal-message {
     font-size: 1.2rem;
     margin-bottom: 30px;
+}
+
+.modal-icon {
+    color: var(--neon-blue);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
 }
 
 /* Responsive */
